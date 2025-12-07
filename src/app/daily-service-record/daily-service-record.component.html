@@ -1,0 +1,65 @@
+<div class="dsr-container">
+  <h2>{{ title() }}</h2>
+
+  <form (ngSubmit)="addRecord(); false;">
+    <label>Date</label>
+    <input type="date" [ngModel]="date()" (ngModelChange)="date.set($event)" name="date" required />
+
+    <label>Patient Name</label>
+    <input type="text" [ngModel]="patientName()" (ngModelChange)="patientName.set($event)" name="patientName" required />
+
+    <label>Age</label>
+    <input type="number" [ngModel]="age()" (ngModelChange)="age.set(parseNumber($event))" name="age" />
+
+    <label>Gender</label>
+    <select [ngModel]="gender()" (ngModelChange)="gender.set($event)" name="gender">
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+
+    <label>Sickness Diagnosed</label>
+    <input type="text" [ngModel]="sicknessDiagnosed()" (ngModelChange)="sicknessDiagnosed.set($event)" name="sickness" />
+
+    <label>Treatment Provided</label>
+    <input type="text" [ngModel]="treatmentProvided()" (ngModelChange)="treatmentProvided.set($event)" name="treatment" />
+
+    <label>Attending Physician</label>
+    <input type="text" [ngModel]="attendingPhysician()" (ngModelChange)="attendingPhysician.set($event)" name="physician" />
+
+    <button style="width: 100%;" type="button" (click)="addRecord()">Add Record</button>
+  </form>
+
+  <h3>Records</h3>
+
+  <table class="dsr-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Patient</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Sickness</th>
+        <th>Treatment</th>
+        <th>Physician</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let r of records">
+        <td>{{ r.date?.toDate ? r.date.toDate() : (r.date | date) }}</td>
+        <td>{{ r.patientName }}</td>
+        <td>{{ r.age }}</td>
+        <td>{{ r.gender }}</td>
+        <td>{{ r.sicknessDiagnosed }}</td>
+        <td>{{ r.treatmentProvided }}</td>
+        <td>{{ r.attendingPhysician }}</td>
+        <td>
+          <button (click)="promptUpdate(r.id)">Edit</button>
+          <button (click)="deleteRecord(r.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

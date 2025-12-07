@@ -1,0 +1,49 @@
+<div class="wa-container">
+  <h2>{{ title() }}</h2>
+
+  <form (ngSubmit)="addRecord(); false;">
+    <label>Date</label>
+    <input type="date" [ngModel]="date()" (ngModelChange)="date.set($event)" name="date" required />
+
+    <label>Source Address</label>
+    <input type="text" [ngModel]="sourceAddress()" (ngModelChange)="sourceAddress.set($event)" name="sourceAddress" required />
+
+    <label>Water Status</label>
+    <select [ngModel]="waterStatus()" (ngModelChange)="waterStatus.set($event)" name="waterStatus">
+      <option>Potable</option>
+      <option>Not Potable</option>
+    </select>
+
+    <label>Remarks</label>
+    <input type="text" [ngModel]="remarks()" (ngModelChange)="remarks.set($event)" name="remarks" />
+
+    <button style="width: 100%;" type="button" (click)="addRecord()">Add Result</button>
+  </form>
+
+  <h3>Results</h3>
+
+  <table class="wa-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Source</th>
+        <th>Status</th>
+        <th>Remarks</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let r of records">
+        <td>{{ r.date?.toDate ? r.date.toDate() : (r.date | date) }}</td>
+        <td>{{ r.sourceAddress }}</td>
+        <td>{{ r.waterStatus }}</td>
+        <td>{{ r.remarks }}</td>
+        <td>
+          <button (click)="promptUpdate(r.id)">Edit</button>
+          <button (click)="deleteRecord(r.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
